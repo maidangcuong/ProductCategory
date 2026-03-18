@@ -1,0 +1,49 @@
+﻿@model IEnumerable<ProductCategory.Models.ProductViewModel>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Create New</a>
+</p>
+
+<form asp-action="Index" method="get" class="mb-3">
+    <div class="input-group" style="width: 400px;">
+        <input type="text" name="searchString" class="form-control"
+               placeholder="Nhập tên sản phẩm..." value="@ViewData["CurrentFilter"]" />
+        <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+        <a asp-action="Index" class="btn btn-secondary">Xóa bộ lọc</a>
+    </div>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.ProductId)</th>
+            <th>@Html.DisplayNameFor(model => model.Productname)</th>
+            <th>@Html.DisplayNameFor(model => model.Productprice)</th>
+            <th>@Html.DisplayNameFor(model => model.CategoryName)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.ProductId)</td>
+                <td>@Html.DisplayFor(modelItem => item.Productname)</td>
+                <td>@Html.DisplayFor(modelItem => item.Productprice)</td>
+                <td>@Html.DisplayFor(modelItem => item.CategoryName)</td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { id = item.ProductId }) |
+                    @Html.ActionLink("Details", "Details", new { id = item.ProductId }) |
+                    @Html.ActionLink("Delete", "Delete", new { id = item.ProductId })
+                </td>
+            </tr>
+        }
+ @* Kết thúc vòng lặp ở đây *@
+    </tbody>
+</table>
